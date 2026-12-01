@@ -1,0 +1,4 @@
+data/
+site/
+*.html
+!template.html

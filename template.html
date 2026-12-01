@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>神魔之塔 背包圖鑑</title>
+<style>
+:root{--bg:#14161c;--panel:#1d2029;--line:#2c303c;--text:#e8e9ee;--dim:#9aa0ad;
+--水:#3b8beb;--火:#e5533d;--木:#3fb950;--光:#e6c229;--暗:#a259d9}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif}
+header{padding:20px 24px 8px}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--dim);font-size:13px}
+.bar{position:sticky;top:0;z-index:5;background:rgba(20,22,28,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 24px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.grp{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.grp>span{color:var(--dim);font-size:12px;margin-right:2px}
+button.chip{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;cursor:pointer}
+button.chip.on{border-color:#fff;background:#3a3f4d}
+button.chip[data-attr].on{background:var(--c);border-color:var(--c);color:#111;font-weight:600}
+input[type=search]{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;width:180px}
+main{padding:12px 24px 40px}
+.matrix{border-collapse:collapse;margin:6px 0 18px;font-size:13px}
+.matrix th,.matrix td{border:1px solid var(--line);padding:5px 10px;text-align:center}
+.matrix td{cursor:pointer}.matrix td:hover{background:#2a2e3a}
+.matrix th.a{color:var(--c)}
+.sec{margin:18px 0 6px}
+.sec h2{font-size:17px;margin:0 0 8px;display:flex;align-items:center;gap:8px;border-left:4px solid var(--c,#888);padding-left:8px}
+.sec h3{font-size:14px;color:var(--dim);margin:12px 0 6px;font-weight:500}
+.cnt{color:var(--dim);font-size:12px;font-weight:400}
+.grid{display:flex;flex-wrap:wrap;gap:6px}
+.card{position:relative;width:64px;cursor:default}
+.card img{width:64px;height:64px;border-radius:6px;display:block;border:2px solid var(--c)}
+.card .st{position:absolute;left:2px;top:2px;background:rgba(0,0,0,.72);font-size:10px;padding:0 4px;border-radius:4px;color:#ffd75e}
+.card .x{position:absolute;right:2px;top:2px;background:#e5533d;font-size:10px;padding:0 4px;border-radius:4px}
+.card .mx{position:absolute;left:2px;bottom:16px;background:rgba(0,0,0,.72);font-size:9px;padding:0 3px;border-radius:3px;color:#7ee787}
+.card .nm{font-size:10px;line-height:13px;height:13px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--dim);text-align:center}
+.card:hover .tip{display:block}
+.tip{display:none;position:absolute;z-index:9;left:0;top:84px;width:200px;background:#0d0f14;border:1px solid var(--line);border-radius:8px;padding:8px;font-size:12px;line-height:1.5;pointer-events:none}
+.tip b{font-size:13px}
+.empty{color:var(--dim);padding:30px 0}
+.card{cursor:pointer}
+.info{position:absolute;right:2px;top:2px;background:rgba(0,0,0,.78);border:1px solid #8ab4ff;color:#cfe0ff;font-size:10px;line-height:14px;padding:0 4px;border-radius:4px;cursor:help;z-index:2}.info:hover{background:#2a4f9a;color:#fff}.slot .info{top:4px;right:auto;left:4px}
+select{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 8px;max-width:200px}
+label.ck{font-size:13px;color:var(--dim);display:flex;gap:4px;align-items:center}
+.card .ld{position:absolute;right:2px;bottom:16px;background:#d29922;color:#111;font-size:9px;padding:0 3px;border-radius:3px;font-weight:700}
+#modal{display:none;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.65);align-items:flex-start;justify-content:center;overflow:auto;padding:40px 12px}
+#modal.on{display:flex}
+.mbox{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;width:min(760px,100%);padding:18px 20px}
+.mhead{display:flex;gap:14px;align-items:center}.mhead img{width:72px;height:72px;border-radius:8px;border:2px solid var(--c)}
+.mhead h2{margin:0;font-size:19px}.mhead .sub{margin-top:3px}
+.mclose{margin-left:auto;align-self:flex-start;background:none;border:0;color:var(--dim);font-size:24px;cursor:pointer}
+.art{display:block;width:100%;max-height:420px;object-fit:contain;border-radius:10px;margin:12px 0 0;background:#0d0f14}
+.props{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin:14px 0;font-size:13px}
+.props div span{color:var(--dim);margin-right:6px}
+.sk{margin:14px 0 0}.sk>h4{margin:0 0 6px;font-size:14px;padding:3px 8px;border-radius:6px;display:inline-block}
+.h-act{background:#1f6feb33;color:#79c0ff}.h-lead{background:#d2992233;color:#e3b341}.h-team{background:#3fb95033;color:#7ee787}.h-ctr{background:#e5533d33;color:#ffa198}.ctrs{display:flex;flex-wrap:wrap;gap:6px}.ctrs span{font-size:12px;background:#2b1c1c;border:1px solid #5a2e2e;border-radius:6px;padding:2px 8px}.ctrs small{color:var(--dim);margin-left:4px}
+.h-arm{background:#a259d933;color:#d2a8ff}
+.item{background:#15171e;border:1px solid var(--line);border-radius:8px;padding:9px 11px;margin:6px 0;font-size:13px;line-height:1.65}
+.item .t{font-weight:600;font-size:14px}.item .m{color:var(--dim);font-size:12px;margin-left:6px}
+.item pre{white-space:pre-wrap;font-family:inherit;margin:5px 0 0}
+.item .act{color:var(--dim);font-size:12px;margin-top:4px}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.tags span{font-size:11px;background:#262a35;border-radius:4px;padding:1px 6px;color:#c9d1d9}
+.none{color:var(--dim);font-size:13px}
+.lbl{font-size:11px;color:var(--dim);margin-top:6px}
+.tabs{display:flex;gap:6px;padding:0 24px 10px}.tabs button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px 8px 0 0;padding:7px 16px;font-size:14px;cursor:pointer}.tabs button.on{background:#3a3f4d;border-color:#fff}
+.tm-wrap{padding:8px 24px 60px;max-width:1200px}.tm-h{font-size:16px;margin:20px 0 8px}
+.slots{display:flex;gap:12px;flex-wrap:wrap}.slot{width:96px;text-align:center;cursor:pointer;position:relative}
+.slot .box{width:88px;height:88px;margin:0 auto;border:2px dashed var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--dim);overflow:hidden}
+.slot .box img{width:100%;height:100%}.slot.filled .box{border:2px solid var(--c)}.slot .lab{font-size:12px;color:var(--dim);margin-top:4px}.slot .nm2{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slot .clr{position:absolute;right:0;top:-6px;background:#e5533d;border:0;color:#fff;border-radius:50%;width:20px;height:20px;cursor:pointer;font-size:12px;display:none}.slot.filled .clr{display:block}
+.slot.lead .lab,.slot.friend .lab{color:#e3b341;font-weight:600}
+.leadinfo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.leadinfo .item pre{max-height:160px;overflow:auto}
+#needQ{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;width:300px}
+.needpick{margin-top:8px;max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:8px}
+.needpick .cat{font-size:12px;color:var(--dim);margin:6px 0 4px}.needpick button{margin:0 4px 4px 0;font-size:12px;padding:3px 9px}
+.need{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0;background:#181a22}
+.need.ok{border-left:5px solid #3fb950}.need.miss{border-left:5px solid #e5533d}
+.need .nh{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.need .nh b{font-size:15px}
+.badge{font-size:12px;border-radius:5px;padding:1px 8px}.b-ok{background:#3fb95033;color:#7ee787}.b-miss{background:#e5533d33;color:#ffa198}
+.src{font-size:12px;background:#262a35;border-radius:4px;padding:1px 6px}.src.bad{background:#3a1c1c;color:#ff9b8e;border:1px solid #7a2e26}.ctrrow.off .k{color:#ff9b8e}
+.need .lbl2{font-size:12px;color:var(--dim);margin:8px 0 4px}
+.card.grey img{filter:grayscale(1) brightness(.55);border-color:#555}.card.grey .nm{color:#666}
+.card .miss{position:absolute;right:2px;bottom:16px;background:#555;color:#ddd;font-size:9px;padding:0 3px;border-radius:3px}
+.card .via{position:absolute;left:2px;bottom:16px;background:#d29922;color:#111;font-size:9px;padding:0 3px;border-radius:3px;font-weight:700}
+#picker{display:none;position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);align-items:flex-start;justify-content:center;overflow:auto;padding:30px 12px}#picker.on{display:flex}
+.pbox{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(1000px,100%);padding:16px 18px}.phead{display:flex;align-items:center;margin-bottom:8px}.phead b{font-size:17px}
+.ctrrow{margin:6px 0;font-size:13px}.ctrrow .k{display:inline-block;min-width:110px;font-weight:600}
+.acct{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:10px}.acct input{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;width:150px}
+</style>
+</head>
+<body>
+<header><h1 id="title"></h1><div class="sub" id="sub"></div>
+<div id="acct" class="acct"><b>匯入背包</b>
+ <input id="lgUid" inputmode="numeric" placeholder="你的遊戲 UID"><input id="lgAuth" inputmode="numeric" placeholder="活動驗證碼">
+ <input id="lgTarget" inputmode="numeric" placeholder="看別人的 UID（選填）"><button class="chip" id="lgBtn">登入並匯入</button>
+ <span class="cnt" id="lgMsg">用健檢中心同一組 UID＋驗證碼登入；資料只存在你的瀏覽器。不登入也能用組隊模擬器（全部視為未持有）。</span></div>
+<div id="acctOn" class="acct" hidden><button class="chip" id="lgOut">清除背包 / 換人</button></div></header>
+<nav class="tabs"><button class="on" data-tab="gallery">背包圖鑑</button><button data-tab="team">組隊模擬器</button></nav>
+<div id="tab-gallery">
+<div class="bar">
+  <div class="grp"><span>分組</span><button class="chip on" data-group="attr">依屬性</button><button class="chip" data-group="race">依種族</button><button class="chip" data-group="ser">依系列</button><button class="chip" data-group="ctr">依對策</button></div>
+  <div class="grp" id="fa"><span>屬性</span></div>
+  <div class="grp" id="fr"><span>種族</span></div>
+  <div class="grp" id="fs"><span>星級</span></div>
+  <div class="grp"><span>對策</span><select id="ctr"><option value="">全部</option></select></div>
+  <div class="grp"><span>系列</span><select id="ser"><option value="">全部</option></select></div>
+  <div class="grp"><input type="search" id="q" placeholder="搜尋名稱 / 技能標籤"><label class="ck"><input type="checkbox" id="qd">含技能內文</label></div>
+</div>
+<main><table class="matrix" id="matrix"></table><div id="list"></div></main>
+</div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="tab-team" hidden>
+ <div class="tm-wrap">
+  <h2 class="tm-h">隊伍</h2>
+  <div class="slots" id="slots"></div>
+  <div id="leadInfo" class="leadinfo"></div>
+  <h2 class="tm-h">候選範圍 <span class="cnt">用來篩選可補的對策卡，例如只用 火 + 神族</span></h2>
+  <div class="grp" id="poolA"></div><div class="grp" id="poolR" style="margin-top:6px"></div>
+  <h2 class="tm-h">關卡需求 <span class="cnt">點選這關要處理的東西</span> <button class="chip" id="needClear">清除</button></h2>
+  <input type="search" id="needQ" placeholder="搜尋對策，例如 血浴、雷之氣、暴風">
+  <div id="needPick" class="needpick"></div>
+  <div id="needRes"></div>
+  <h2 class="tm-h">目前隊伍已有的對策</h2>
+  <div id="teamCtr"></div>
+ </div>
+ <div id="picker"><div class="pbox">
+  <div class="phead"><b id="pTitle"></b><button class="mclose" id="pClose">×</button></div>
+  <div class="grp"><input type="search" id="pQ" placeholder="搜尋名稱 / 系列"><label class="ck"><input type="checkbox" id="pOwn">只看我有的</label><label class="ck"><input type="checkbox" id="pPool">套用候選範圍</label></div>
+  <div class="grp" id="pA" style="margin-top:6px"></div><div class="grp" id="pR" style="margin-top:6px"></div>
+  <div class="cnt" id="pCnt" style="margin:8px 0"></div>
+  <div class="grid" id="pGrid"></div>
+ </div></div>
+</div>
+
+<script>
+/*DATA*/
+const API='https://website-api.tosgame.com/api/checkup';
+const ATTRN={1:'水',2:'火',3:'木',4:'光',5:'暗'},RACEN={1:'人類',2:'獸類',3:'妖精類',4:'龍類',5:'神族',8:'魔族',10:'機械族'};
+const PROFILE=EMBED||JSON.parse(localStorage.getItem('tosProfileV1')||'null');
+const NC=new Set(NONCOMBAT);const DB=Object.fromEntries(ALL.map(c=>[c.id,c]));
+ALL.forEach(c=>Object.assign(c,{own:false,cnt:0,lv:0,sk:0,rf:0}));
+let TOTAL=0;if(PROFILE)PROFILE.cards.forEach(([id,lv,sk,rf])=>{TOTAL++;const c=DB[id];if(!c||NC.has(id))return;c.own=true;c.cnt++;c.lv=Math.max(c.lv,lv);c.sk=Math.max(c.sk,sk);c.rf=Math.max(c.rf,rf||0)});
+const CARDS=ALL.filter(c=>c.own).sort((x,y)=>y.s-x.s||(x.g<y.g?-1:x.g>y.g?1:x.id-y.id));
+const META=PROFILE?{name:PROFILE.name,uid:PROFILE.uid,level:PROFILE.level,updated:PROFILE.updated,total:TOTAL,attr:ATTRN,race:RACEN}:{name:'',uid:'',attr:ATTRN,race:RACEN};
+async function tosLogin(){const uid=$('#lgUid').value.trim(),auth=$('#lgAuth').value.trim(),tg=$('#lgTarget').value.trim();const msg=$('#lgMsg');
+ if(!uid||!auth){msg.textContent='請輸入 UID 和驗證碼';return}msg.textContent='登入中…';
+ try{let r=await fetch(`${API}/login?token=&uid=${encodeURIComponent(uid)}&auth=${encodeURIComponent(auth)}`,{method:'POST'});let j=await r.json();if(!j.token)throw new Error(j.message||'登入失敗');
+  r=await fetch(`${API}/getUserProfile?token=${encodeURIComponent(j.token)}${tg?'&targetUid='+encodeURIComponent(tg):''}`);j=await r.json();if(!j.userData)throw new Error(j.message||'讀取背包失敗');
+  const u=j.userData;localStorage.setItem('tosProfileV1',JSON.stringify({name:(u.displayName||'').trim(),uid:u._id,level:u.level,updated:String(u.cardsUpdatedAt||'').slice(0,10),cards:u.cards.map(c=>[c.id,c.level,c.skillLevel,c.enhanceLevel||0])}));location.reload()}
+ catch(e){msg.textContent='失敗：'+e.message}}
+const A=META.attr,R=META.race,AK=Object.keys(A).map(Number),RK=Object.keys(R).map(Number);
+const st={group:'attr',a:new Set(),r:new Set(),s:new Set(),q:'',ser:'',qd:false,ctr:''};
+const $=s=>document.querySelector(s);
+if(PROFILE){$('#title').textContent=`${META.name} 的背包圖鑑`;
+$('#sub').textContent=`UID ${META.uid} ・ Lv.${META.level} ・ 背包 ${META.total} 張 ・ 戰鬥卡不重複 ${CARDS.length} 隻 ・ 資料更新 ${META.updated}`;}
+else $('#title').textContent='神魔之塔 背包圖鑑＋組隊模擬器';
+$('#sub').textContent+=(PROFILE?' ・ ':'')+`卡片資料 ${DATAVER}（tos-tools）`;
+if(EMBED){$('#acct').hidden=true}else if(PROFILE){$('#acct').hidden=true;$('#acctOn').hidden=false}
+$('#lgBtn').onclick=tosLogin;$('#lgOut').onclick=()=>{localStorage.removeItem('tosProfileV1');location.reload()};
+const iconOf=id=>ICONS[id]||`https://d1h5mn9kk900cf.cloudfront.net/toswebsites/gallery/icons/${String(id).padStart(4,'0')}.jpg`;
+const col=a=>`var(--${A[a]})`;
+function chip(parent,label,key,val,extra=''){const b=document.createElement('button');b.className='chip';b.textContent=label;b.dataset[key]=val;if(key==='attr')b.style.setProperty('--c',col(val));
+ b.onclick=()=>{const set=st[{attr:'a',race:'r',star:'s'}[key]];set.has(val)?set.delete(val):set.add(val);b.classList.toggle('on');render()};parent.appendChild(b)}
+AK.forEach(a=>chip($('#fa'),A[a],'attr',a));RK.forEach(r=>chip($('#fr'),R[r],'race',r));
+[...new Set(CARDS.map(c=>c.s))].sort((x,y)=>y-x).forEach(s=>chip($('#fs'),s+'★','star',s));
+document.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{st.group=b.dataset.group;document.querySelectorAll('[data-group]').forEach(x=>x.classList.toggle('on',x===b));render()});
+$('#q').oninput=e=>{st.q=e.target.value.trim().toLowerCase();render()};
+$('#qd').onchange=e=>{st.qd=e.target.checked;render()};
+const SERC={};CARDS.forEach(c=>c.ser.forEach(s=>SERC[s]=(SERC[s]||0)+1));
+Object.entries(SERC).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).forEach(([s,n])=>{const o=document.createElement('option');o.value=s;o.textContent=`${s} (${n})`;$('#ser').appendChild(o)});
+$('#ser').onchange=e=>{st.ser=e.target.value;render()};
+const CATS=['地型','敵技/特殊','敵方狀態','我方異常','符石/轉珠限制','護盾'];const CTRC={},CTRCAT={};
+CARDS.forEach(c=>c.ctr.forEach(([k,cat])=>{CTRC[k]=(CTRC[k]||0)+1;CTRCAT[k]=cat}));
+CATS.forEach(cat=>{const g=document.createElement('optgroup');g.label=cat;Object.keys(CTRC).filter(k=>CTRCAT[k]===cat).sort((a,b)=>CTRC[b]-CTRC[a]).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=`${k} (${CTRC[k]})`;g.appendChild(o)});$('#ctr').appendChild(g)});
+$('#ctr').onchange=e=>{st.ctr=e.target.value;render()};
+CARDS.forEach(c=>{c._tags=[...new Set([...c.act,...c.lead,...c.team,...c.arm].flatMap(x=>x.t))];
+ c._txt=[...c.act.map(x=>x.n+x.d),...c.lead.map(x=>x.n+x.d),...c.team.map(x=>x.d+x.act),...c.arm.map(x=>x.n+x.s.join('')+x.w.join(''))].join('\n').toLowerCase()});
+function pass(c){return(!st.a.size||st.a.has(c.a))&&(!st.r.size||st.r.has(c.r))&&(!st.s.size||st.s.has(c.s))&&
+ (!st.ser||c.ser.includes(st.ser))&&(!st.ctr||c.ctr.some(x=>x[0]===st.ctr))&&(!st.q||c.n.toLowerCase().includes(st.q)||c.en.toLowerCase().includes(st.q)||c.ser.some(s=>s.includes(st.q))||c._tags.some(t=>t.includes(st.q))||(st.qd&&c._txt.includes(st.q)))}
+function cardEl(c){const max=c.lv>=c.mlv&&c.sk>=c.msk;return `<div class="card" data-id="${c.id}" style="--c:${col(c.a)}"><img loading="lazy" src="${iconOf(c.id)}" alt="">
+<span class="st">${c.s}★</span>${c.cnt>1?`<span class="x">×${c.cnt}</span>`:''}${max?'<span class="mx">MAX</span>':''}${c.arm.length?'<span class="ld">龍刻</span>':''}<div class="nm">${c.n}</div>
+<div class="tip"><b>${c.n}</b><br>${A[c.a]} ・ ${R[c.r]} ・ ${c.s}★${c.ser.length?'<br>'+c.ser.join('、'):''}<br>主動 ${c.act.length} ・ 隊長 ${c.lead.length} ・ 隊伍 ${c.team.length}${c.arm.length?' ・ 龍刻 '+c.arm.length:''}<br><span style="color:var(--dim)">點擊看完整技能</span></div></div>`}
+function matrix(list){let h='<tr><th></th>'+RK.map(r=>`<th>${R[r]}</th>`).join('')+'<th>合計</th></tr>';
+ AK.forEach(a=>{const row=list.filter(c=>c.a===a);h+=`<tr><th class="a" style="--c:${col(a)}">${A[a]}</th>`+RK.map(r=>{const n=row.filter(c=>c.r===r).length;return `<td data-a="${a}" data-r="${r}">${n||''}</td>`}).join('')+`<th>${row.length}</th></tr>`});
+ h+='<tr><th>合計</th>'+RK.map(r=>`<th>${list.filter(c=>c.r===r).length}</th>`).join('')+`<th>${list.length}</th></tr>`;$('#matrix').innerHTML=h;
+ $('#matrix').querySelectorAll('td').forEach(td=>td.onclick=()=>{const el=document.getElementById(`g-${td.dataset.a}-${td.dataset.r}`)||document.getElementById(`g-${td.dataset.r}-${td.dataset.a}`);el&&el.scrollIntoView({behavior:'smooth',block:'start'})})}
+function render(){if(!CARDS.length){$('#list').innerHTML='<div class="none" style="padding:30px">還沒匯入背包。請在上方用 UID＋活動驗證碼登入，或直接切到「組隊模擬器」。</div>';return}const list=CARDS.filter(pass);matrix(list);
+ if(st.group==='ctr'){let h='';CATS.forEach(cat=>{const keys=Object.keys(CTRC).filter(k=>CTRCAT[k]===cat&&(!st.ctr||k===st.ctr));const parts=keys.map(k=>[k,list.filter(c=>c.ctr.some(x=>x[0]===k))]).filter(x=>x[1].length).sort((a,b)=>b[1].length-a[1].length);if(!parts.length)return;
+  h+=`<section class="sec" style="--c:#e5533d"><h2>${cat} <span class="cnt">${parts.length} 種</span></h2>`+parts.map(([k,M])=>`<h3>${k} <span class="cnt">${M.length}</span></h3><div class="grid">${M.map(cardEl).join('')}</div>`).join('')+'</section>'});
+  $('#list').innerHTML=h||'<div class="empty">沒有符合條件的卡片</div>';return}
+ if(st.group==='ser'){const by={};list.forEach(c=>(c.ser.length?c.ser:['(無系列)']).slice(0,1).forEach(s=>(by[s]=by[s]||[]).push(c)));
+  const h=Object.entries(by).sort((a,b)=>b[1].length-a[1].length||a[0].localeCompare(b[0])).map(([s,M])=>`<section class="sec"><h2>${s} <span class="cnt">${M.length} 隻</span></h2><div class="grid">${M.map(cardEl).join('')}</div></section>`).join('');
+  $('#list').innerHTML=h||'<div class="empty">沒有符合條件的卡片</div>';return}
+ const [outer,inner,ON,IN,ok,ik]=st.group==='attr'?[AK,RK,A,R,'a','r']:[RK,AK,R,A,'r','a'];let h='';
+ outer.forEach(o=>{const L=list.filter(c=>c[ok]===o);if(!L.length)return;
+  h+=`<section class="sec" style="--c:${ok==='a'?col(o):'#888'}"><h2>${ON[o]} <span class="cnt">${L.length} 隻</span></h2>`;
+  inner.forEach(i=>{const M=L.filter(c=>c[ik]===i);if(!M.length)return;
+   h+=`<h3 id="g-${o}-${i}" style="scroll-margin-top:70px">${IN[i]} <span class="cnt">${M.length}</span></h3><div class="grid">${M.map(cardEl).join('')}</div>`});h+='</section>'});
+ $('#list').innerHTML=h||'<div class="empty">沒有符合條件的卡片</div>'}
+const esc=s=>String(s).replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+const tg=t=>t&&t.length?`<div class="tags">${t.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:'';
+const BY=DB;
+function openCard(id){const c=BY[id];if(!c)return;
+ const sec=(cls,title,items,f)=>`<div class="sk"><h4 class="${cls}">${title}</h4>${items.length?items.map(f).join(''):'<div class="none">無</div>'}</div>`;
+ $('#mbox').style.setProperty('--c',col(c.a));
+ $('#mbox').innerHTML=`<div class="mhead"><img src="${iconOf(c.id)}"><div><h2>${esc(c.n)}</h2><div class="sub">${esc(c.en)} ・ No.${c.id}</div></div><button class="mclose" onclick="closeCard()">×</button></div>
+ <img class="art" src="https://d1h5mn9kk900cf.cloudfront.net/toswebsites/gallery/cards/${String(c.id).padStart(4,'0')}.jpg" alt="${esc(c.n)}" onerror="this.remove()">
+ <div class="props"><div><span>屬性</span>${A[c.a]}</div><div><span>種族</span>${R[c.r]}</div><div><span>星級</span>${c.s}★</div><div><span>持有</span>${c.own?c.cnt+' 張':'未持有'}</div>
+ <div><span>等級</span>${c.lv}/${c.mlv}</div><div><span>技能等級</span>${c.sk}/${c.msk}</div>${c.mrf?`<div><span>昇華</span>${c.rf}/${c.mrf}</div>`:''}<div style="grid-column:1/-1"><span>系列</span>${c.ser.map(esc).join('、')||'—'}</div></div>
+ ${c.ctr.length?`<div class="sk"><h4 class="h-ctr">對策</h4><div class="ctrs">${c.ctr.map(([k,cat,v,s])=>`<span>${esc(k)}<small>${v.join('/')}・${s.join('/')}</small></span>`).join('')}</div></div>`:''}
+ ${sec('h-act','主動技能',c.act,s=>`<div class="item"><span class="t">${esc(s.n)}</span><span class="m">${s.k?'['+s.k+'] ':''}${s.c?s.c+' '+s.num:''}</span><pre>${esc(s.d)}</pre>${tg(s.t)}</div>`)}
+ ${sec('h-lead','隊長技能',c.lead,s=>`<div class="item"><span class="t">${esc(s.n)}</span>${s.ch?'<span class="m">[變身後]</span>':''}<pre>${esc(s.d)}</pre>${tg(s.t)}</div>`)}
+ ${sec('h-team','隊伍技能',c.team,s=>`<div class="item"><pre style="margin:0">${esc(s.d)}</pre>${s.act?`<div class="act">發動條件：${esc(s.act)}</div>`:''}${tg(s.t)}</div>`)}
+ ${sec('h-arm','當隊長的龍刻技能（專屬龍刻武裝）',c.arm,s=>`<div class="item"><span class="t">${esc(s.n)}</span><span class="m">${esc(s.c)}</span><div class="lbl">龍刻技能（隊長龍脈儀）</div><pre>${s.s.map(esc).join('\n')}</pre><div class="lbl">龍刻武裝（裝備者）</div><pre>${s.w.map(esc).join('\n')}</pre>${tg(s.t)}</div>`)}`;
+ $('#modal').classList.add('on')}
+function closeCard(){$('#modal').classList.remove('on')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')closeCard()};document.onkeydown=e=>{if(e.key==='Escape')closeCard()};
+$('#list').onclick=e=>{const el=e.target.closest('.card');el&&openCard(+el.dataset.id)};
+render();
+const ALLBY=Object.fromEntries(ALL.map(c=>[c.id,c]));
+const SLOTN=['隊長','成員1','成員2','成員3','成員4','戰友'];
+const LS='tosTeamV1';const TS=Object.assign({slots:[null,null,null,null,null,null],need:[],pa:[],pr:[]},JSON.parse(localStorage.getItem('tosTeamV1')||'{}'));
+const save=()=>localStorage.setItem(LS,JSON.stringify(TS));
+const info=id=>ALLBY[id]||BY[id];
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ $('#tab-gallery').hidden=b.dataset.tab!=='gallery';$('#tab-team').hidden=b.dataset.tab!=='team';if(b.dataset.tab==='team')renderTeam()});
+function poolChips(el,keys,names,arr){el.innerHTML='<span>'+(arr===TS.pa?'屬性':'種族')+'</span>';keys.forEach(k=>{const b=document.createElement('button');b.className='chip'+(arr.includes(k)?' on':'');b.textContent=names[k];
+ if(arr===TS.pa){b.dataset.attr=k;b.style.setProperty('--c',col(k))}b.onclick=()=>{const i=arr.indexOf(k);i>=0?arr.splice(i,1):arr.push(k);b.classList.toggle('on');save();renderTeam()};el.appendChild(b)})}
+poolChips($('#poolA'),AK,A,TS.pa);poolChips($('#poolR'),RK,R,TS.pr);
+const inPool=c=>(!TS.pa.length||TS.pa.includes(c.a))&&(!TS.pr.length||TS.pr.includes(c.r));
+// all counter keys
+const ctrKey=k=>/之氣$/.test(k)?'五屬焚爆\u0001'+k:k;
+const SRCDESC={'主動':'主動技：要發動技能','隊伍':'隊伍技：放在隊伍就有效（需符合發動條件）','隊長':'隊長技：要當隊長或戰友','龍刻':'龍刻：隊長的專屬龍刻'};
+const SRCB={'主動':'主動','隊伍':'隊伍','隊長':'隊長','龍刻':'龍刻'};
+const ALLCTR={};ALL.forEach(c=>c.ctr.forEach(([k,cat])=>{ALLCTR[k]=cat}));
+const NRM=x=>x.replace(/[\s　]/g,'');const NM={};ALL.forEach(c=>{(NM[NRM(c.n)]=NM[NRM(c.n)]||new Set()).add(c.id)});
+const SERS=new Set(ALL.flatMap(c=>c.ser));const RW={};Object.entries(R).forEach(([k,v])=>RW[v]=+k);const AW={};Object.entries(A).forEach(([k,v])=>AW[v]=+k);
+function subjF(tok){let m;
+ if(m=tok.match(/^【(.+)】$/)){const k=SERS.has(m[1])?m[1]:SERS.has(tok)?tok:null;return k?c=>c.ser.includes(k):null}
+ if(m=tok.match(/^「(.+)」系列$/))return SERS.has(m[1])?c=>c.ser.includes(m[1]):null;
+ if(m=tok.match(/^「(.+)」$/)){const n=NRM(m[1]);if(NM[n])return c=>NRM(c.n)===n;return SERS.has(m[1])?c=>c.ser.includes(m[1]):null}
+ if(RW[tok]!=null)return c=>c.r===RW[tok];if(m=tok.match(/^(.)屬性$/))return AW[m[1]]!=null?c=>c.a===AW[m[1]]:null;return null}
+function grp(str){const toks=str.match(/「[^」]+」(?:系列)?|【[^】]+】|人類|獸類|妖精類|龍類|神族|魔族|機械族|[水火木光暗]屬性/g)||[];
+ const rest=toks.reduce((a,t)=>a.replace(t,''),str).replace(/[或及、\s]|角色|成員|的/g,'');if(!toks.length||rest)return null;
+ const fs=toks.map(subjF);if(fs.some(f=>!f))return null;return {fs,any:str.includes('或')||toks.length===1}}
+const POS={'隊長':[0],'戰友':[5],'隊長及戰友':[0,5],'成員':[0,1,2,3,4,5],'隊員':[1,2,3,4]};
+function clause(t){t=t.replace(/^[並且]/,'').replace(/^以\s*/,'').trim().replace(/作戰友及隊長$/,'作隊長及戰友').replace(/^隊長及戰友為(.+)$/,'$1作隊長及戰友').replace(/任何/g,'').replace(/^(.+?)其中\s*(≥\s*\d+\s*個)\s*(?:角色)?作/,'$2$1作');let m,g,same=false;
+ if(t.startsWith('相同的')){same=true;t=t.slice(3)}
+ if(m=t.match(/^隊中只有(.+?)(?:作成員)?$/)){g=grp(m[1]);return g&&(T=>T.every(c=>!c||g.fs.some(f=>f(c))))}
+ m=t.match(/^(?:隊中有\s*)?(?:≥\s*)?(?:(\d+)\s*個\s*)?(不同的)?(.+?)作(隊長及戰友|隊長|戰友|成員|隊員)$/)||t.match(/^隊中有\s*(?:≥\s*(\d+)\s*個\s*)?(不同的)?(.+?)()$/);
+ if(!m)return null;g=grp(m[3]);if(!g)return null;const ps=POS[m[4]||'成員'],n=m[1]?+m[1]:0,dist=!!m[2];
+ const hit=(T,p)=>T[p]&&g.fs.some(f=>f(T[p]));
+ if(same)return m[4]==='隊長及戰友'?T=>T[0]&&T[5]&&NRM(T[0].n)===NRM(T[5].n)&&ps.every(p=>hit(T,p)):null;
+ if(n)return T=>{const L=ps.filter(p=>hit(T,p)).map(p=>T[p].id);return (dist?new Set(L).size:L.length)>=n};
+ if(g.any)return m[4]==='成員'||m[4]==='隊員'||!m[4]?T=>ps.some(p=>hit(T,p)):T=>ps.every(p=>hit(T,p));
+ const asg=(T,fs,free)=>!fs.length||free.some(p=>T[p]&&fs[0](T[p])&&asg(T,fs.slice(1),free.filter(q=>q!==p)));
+ if(m[4]==='隊長'||m[4]==='戰友')return g.fs.length===1?T=>ps.every(p=>hit(T,p)):null;
+ if(m[4]==='隊長及戰友')return g.fs.length===1?T=>ps.every(p=>hit(T,p)):g.fs.length===2?T=>asg(T,g.fs,ps):null;
+ return T=>asg(T,g.fs,ps)}
+const CONDC={};
+function condOf(a){if(a in CONDC)return CONDC[a];let r=null;
+ if(a&&!/龍刻|昇華|潛能|不同屬性|星|以外|變身|《|；|\(|（|不可重複|所有/.test(a)){const cs=a.split(/，/).map(x=>[x,clause(x)]);r=cs}
+ return CONDC[a]=r}
+function evalTeamSkill(sk,T){if(!sk.act)return {ok:true};const cs=condOf(sk.act);if(!cs)return {ok:null};
+ let unk=false;for(const [t,f] of cs){if(!f){unk=true;continue}if(!f(T))return {ok:false,why:t.replace(/^[並且]/,'')}}return unk?{ok:null}:{ok:true}}
+function teamCounters(){const m={},F={};const T=TS.slots.map(id=>id!=null?info(id):null);
+ const put=(k,cat,v,lab)=>{(m[k]=m[k]||{cat,v:new Set(),src:[]});v.forEach(x=>m[k].v.add(x));m[k].src.push(lab)};
+ T.forEach((c,i)=>{if(!c)return;
+  c.ctr.forEach(([k,cat,v,src])=>src.forEach(s=>{let lab=null;
+   if(s==='主動')lab=`${SLOTN[i]} 主動`;else if(s==='隊長'&&(i===0||i===5))lab=`${SLOTN[i]} 隊長技`;else if(s==='龍刻'&&i===0)lab='隊長 龍刻';
+   if(lab)put(k,cat,v,lab+' ・ '+c.n)}));
+  c.team.forEach(sk=>{if(!sk.k||!sk.k.length)return;const r=evalTeamSkill(sk,T);
+   sk.k.forEach(k=>{const e=c.ctr.find(x=>x[0]===k);if(!e)return;
+    if(r.ok===false){(F[k]=F[k]||{cat:e[1],src:[]}).src.push(`${SLOTN[i]} 隊伍技 ・ ${c.n} ・ 條件未滿足：${r.why}`);return}
+    put(k,e[1],e[2],`${SLOTN[i]} 隊伍技${r.ok?'✓':'?'} ・ ${c.n}${r.ok?'':'（條件需自行確認）'}`)})})});
+ teamCounters.fail=F;return m}
+function miniCard(c,cls='',badge='',tip=''){return `<div class="card ${cls}" data-pick="${c.id}" style="--c:${col(c.a)}" title="${esc(c.n+(tip?'\n'+tip:''))}"><img loading="lazy" src="${iconOf(c.id)}" alt=""><span class="st">${c.s}★</span><span class="info" data-info="${c.id}" title="看技能說明">說明</span>${badge}<div class="nm">${esc(c.n)}</div></div>`}
+function renderTeam(){
+ $('#slots').innerHTML=TS.slots.map((id,i)=>{const c=id!=null?info(id):null;return `<div class="slot ${c?'filled':''} ${i===0?'lead':''} ${i===5?'friend':''}" data-slot="${i}" style="--c:${c?col(c.a):'#555'}">
+  <button class="clr" data-clr="${i}">×</button>${c?`<span class="info" data-info="${c.id}" title="看技能說明">說明</span>`:''}<div class="box">${c?`<img src="${iconOf(c.id)}">`:'+'}</div><div class="lab">${SLOTN[i]}</div><div class="nm2">${c?esc(c.n):''}</div></div>`}).join('');
+ $('#leadInfo').innerHTML=[0,5].map(i=>{const id=TS.slots[i];const c=id!=null?info(id):null;if(!c)return `<div class="item"><span class="t">${SLOTN[i]}隊長技</span><pre class="none">尚未選擇</pre></div>`;
+  const l=c.lead.find(x=>!x.ch)||c.lead[0];return `<div class="item"><span class="t">${SLOTN[i]}：${esc(l?l.n:'無隊長技')}</span><pre>${esc(l?l.d:'')}</pre></div>`}).join('');
+ const tc=teamCounters(),tf=teamCounters.fail;const failH=k=>tf[k]?tf[k].src.map(x=>`<span class="src bad">${esc(x)}</span>`).join(''):'';
+ // need picker
+ const q=$('#needQ').value.trim();
+ $('#needPick').innerHTML=CATS.map(cat=>{const ks=Object.keys(ALLCTR).filter(k=>ALLCTR[k]===cat&&(!q||k.includes(q))).sort((x,y)=>ctrKey(x)<ctrKey(y)?-1:1);if(!ks.length)return'';
+  return `<div class="cat">${cat}</div>`+ks.map(k=>`<button class="chip ${TS.need.includes(k)?'on':''}" data-need="${esc(k)}">${esc(k)}${tc[k]?' ✓':''}</button>`).join('')}).join('')||'<div class="none">找不到</div>';
+ // needs result
+ const used=new Set(TS.slots.filter(x=>x!=null));
+ $('#needRes').innerHTML=TS.need.map(k=>{const have=tc[k];
+  const via=c=>{const e=c.ctr.find(x=>x[0]===k);return e?e[3]:[]};
+  const usable=c=>{const s=via(c);return s.includes('主動')||s.includes('隊伍')||s.includes('隊長')||s.includes('龍刻')};
+  const own=CARDS.filter(c=>!used.has(c.id)&&inPool(c)&&usable(c)).sort((a,b)=>b.s-a.s);
+  const miss=ALL.filter(c=>!c.own&&inPool(c)&&usable(c)).sort((a,b)=>b.s-a.s);
+  const vb=c=>`<span class="via">${via(c).map(s=>SRCB[s]).join('・')}</span>`;
+  const tp=c=>{const e=c.ctr.find(x=>x[0]===k);return `${k}：${e[2].join('/')}\n`+e[3].map(s=>'・'+SRCDESC[s]).join('\n')+c.team.filter(t=>t.k&&t.k.includes(k)&&t.act).map(t=>'\n　發動條件：'+t.act).join('')};
+  return `<div class="need ${have?'ok':'miss'}"><div class="nh"><b>${esc(k)}</b><span class="cnt">${ALLCTR[k]}</span>${have?`<span class="badge b-ok">已處理</span>${have.src.map(s=>`<span class="src">${esc(s)}</span>`).join('')}`:'<span class="badge b-miss">隊伍目前處理不了</span>'}${failH(k)}</div>
+  <div class="lbl2">我有的對策卡（符合候選範圍）${own.length} 隻 ・ 點擊加入空位 ・ 左下角標示來源，滑過看說明</div><div class="grid">${own.length?own.slice(0,60).map(c=>miniCard(c,'',vb(c),tp(c))).join(''):'<span class="none">沒有，看下面我缺的</span>'}</div>
+  <div class="lbl2">我缺的（灰色：我沒有）${miss.length} 隻</div><div class="grid">${miss.slice(0,40).map(c=>miniCard(c,'grey',vb(c)+`<span class="miss">缺</span>`,tp(c))).join('')}${miss.length>40?`<span class="none">…還有 ${miss.length-40} 隻</span>`:''}</div></div>`}).join('')||'<div class="none">尚未選擇關卡需求</div>';
+ // team counters summary
+ const ks=[...new Set([...Object.keys(tc),...Object.keys(tf)])];$('#teamCtr').innerHTML=ks.length?CATS.map(cat=>{const kk=ks.filter(k=>(tc[k]||tf[k]).cat===cat);if(!kk.length)return'';
+  return `<h3>${cat}</h3>`+kk.map(k=>`<div class="ctrrow ${tc[k]?'':'off'}"><span class="k">${esc(k)}</span> ${tc[k]?[...tc[k].v].join('/')+' ・ '+tc[k].src.map(s=>`<span class="src">${esc(s)}</span>`).join(' '):'<span class="badge b-miss">未處理</span>'} ${failH(k)}</div>`).join('')}).join('')+'<div class="cnt" style="margin-top:8px">隊伍技✓：條件已符合 ・ 隊伍技?：條件太複雜，請點角色確認 ・ 紅色：條件未滿足，不算進已處理</div>':'<div class="none">尚未選擇隊員</div>';
+}
+$('#needQ').oninput=renderTeam;$('#needClear').onclick=()=>{TS.need=[];save();renderTeam()};
+$('#tab-team').addEventListener('click',e=>{
+ const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();openCard(+inf.dataset.info);return}
+ const clr=e.target.closest('[data-clr]');if(clr){TS.slots[+clr.dataset.clr]=null;save();renderTeam();return}
+ const sl=e.target.closest('[data-slot]');if(sl&&!e.target.closest('#picker')){openPicker(+sl.dataset.slot);return}
+ const nd=e.target.closest('[data-need]');if(nd){const k=nd.dataset.need,i=TS.need.indexOf(k);i>=0?TS.need.splice(i,1):TS.need.push(k);save();renderTeam();return}
+ const pk=e.target.closest('[data-pick]');if(pk&&!e.target.closest('#picker')){const id=+pk.dataset.pick;const c=info(id);
+  if(!c.own){const i=TS.slots[5]==null?5:-1;if(i<0){alert('這張你沒有，只能放在戰友位');return}TS.slots[5]=id}else{const i=[1,2,3,4,0,5].find(j=>TS.slots[j]==null);if(i==null){alert('隊伍已滿');return}TS.slots[i]=id}save();renderTeam()}});
+// picker
+let PS=-1;const PF={a:new Set(),r:new Set()};
+function chipSet(el,keys,names,set,isA){el.innerHTML='';keys.forEach(k=>{const b=document.createElement('button');b.className='chip';b.textContent=names[k];if(isA){b.dataset.attr=k;b.style.setProperty('--c',col(k))}
+ b.onclick=()=>{set.has(k)?set.delete(k):set.add(k);b.classList.toggle('on');renderPicker()};el.appendChild(b)})}
+chipSet($('#pA'),AK,A,PF.a,true);chipSet($('#pR'),RK,R,PF.r,false);
+function openPicker(i){PS=i;$('#pTitle').textContent=`選擇 ${SLOTN[i]}`;$('#pOwn').checked=i!==5;$('#picker').classList.add('on');$('#pQ').focus();renderPicker()}
+function renderPicker(){const q=$('#pQ').value.trim().toLowerCase(),own=$('#pOwn').checked,pool=$('#pPool').checked;
+ const L=ALL.filter(c=>(!own||c.own)&&(!PF.a.size||PF.a.has(c.a))&&(!PF.r.size||PF.r.has(c.r))&&(!pool||inPool(c))&&(!q||c.n.toLowerCase().includes(q)||c.ser.some(s=>s.toLowerCase().includes(q)))).sort((a,b)=>b.own-a.own||b.s-a.s||b.id-a.id);
+ $('#pCnt').textContent=`${L.length} 隻${L.length>300?'（顯示前 300 隻，請用搜尋縮小）':''}`;$('#pGrid').innerHTML=L.slice(0,300).map(c=>miniCard(c,c.own?'':'grey')).join('')}
+$('#pQ').oninput=renderPicker;$('#pOwn').onchange=renderPicker;$('#pPool').onchange=renderPicker;
+$('#pClose').onclick=()=>$('#picker').classList.remove('on');$('#picker').onclick=e=>{if(e.target.id==='picker')$('#picker').classList.remove('on')};
+$('#pGrid').onclick=e=>{const inf=e.target.closest('[data-info]');if(inf){e.stopPropagation();openCard(+inf.dataset.info);return}const el=e.target.closest('[data-pick]');if(!el)return;const id=+el.dataset.pick;if(!ALLBY[id].own&&PS!==5){alert('這張你沒有，只能放在戰友位');return}
+ TS.slots[PS]=id;save();$('#picker').classList.remove('on');renderTeam()};
+
+</script>
+</body>
+</html>
